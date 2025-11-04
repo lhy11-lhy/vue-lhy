@@ -25,7 +25,12 @@
                 v-for="(food,index) in selectFoods"
                 :key="index"
               >
-                <span class="name">{{food.name}}</span>
+                <div class="name-wrapper">
+                  <span class="name">{{food.name}}</span>
+                  <span class="spiciness" v-if="food.spiciness && food.selectedSpiciness">
+                    ({{getSpicinessText(food.selectedSpiciness)}})
+                  </span>
+                </div>
                 <div class="price">
                   <span>￥{{food.price*food.count}}</span>
                 </div>
@@ -44,6 +49,7 @@
 <script>
   import CartControl from 'components/cart-control/cart-control'
   import popupMixin from 'common/mixins/popup'
+  import { SPICINESS_LEVELS } from 'constants/spiciness'
 
   const EVENT_SHOW = 'show'
   const EVENT_ADD = 'add'
@@ -85,12 +91,17 @@
             confirm: () => {
               this.selectFoods.forEach((food) => {
                 food.count = 0
+                delete food.selectedSpiciness
               })
               this.hide()
             }
           }
         })
         this.dialogComp.show()
+      },
+      getSpicinessText(level) {
+        const spiciness = Object.values(SPICINESS_LEVELS).find(item => item.value === level)
+        return spiciness ? spiciness.text : ''
       }
     },
     components: {
@@ -134,10 +145,15 @@
         position: relative
         padding: 12px 0
         box-sizing: border-box
-        .name
+        .name-wrapper
           line-height: 24px
-          font-size: $fontsize-medium
-          color: $color-dark-grey
+          .name
+            font-size: $fontsize-medium
+            color: $color-dark-grey
+          .spiciness
+            margin-left: 8px
+            font-size: $fontsize-small-s
+            color: $color-light-grey
         .price
           position: absolute
           right: 90px

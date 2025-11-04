@@ -56,7 +56,7 @@
                   <span class="old" v-show="food.oldPrice">￥{{food.oldPrice}}</span>
                 </div>
                 <div class="cart-control-wrapper">
-                  <cart-control @add="onAdd" :food="food"></cart-control>
+                  <cart-control @add="onAdd($event, food)" :food="food"></cart-control>
                 </div>
               </div>
             </li>
@@ -150,8 +150,9 @@
         this._showFood()
         this._showShopCartSticky()
       },
-      onAdd(target) {
+      onAdd(target, food) {
         this.$refs.shopCart.drop(target)
+        food.selectedSpiciness = food.defaultSpiciness
       },
       _showFood() {
         this.foodComp = this.foodComp || this.$createFood({
@@ -159,8 +160,9 @@
             food: 'selectedFood'
           },
           $events: {
-            add: (target) => {
+            add: (target, spiciness, food) => {
               this.shopCartStickyComp.drop(target)
+              food.selectedSpiciness = spiciness
             },
             leave: () => {
               this._hideShopCartSticky()
