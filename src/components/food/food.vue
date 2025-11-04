@@ -30,6 +30,20 @@
               </div>
             </transition>
           </div>
+          <split v-if="food.spiciness"></split>
+          <div class="spiciness-selector" v-if="food.spiciness">
+            <h1 class="title">选择辣度</h1>
+            <div class="spiciness-levels">
+              <span
+                v-for="level in SPICINESS_LEVELS_ARRAY"
+                :key="level.value"
+                :class="['spiciness-level', { active: selectedSpiciness === level.value }]"
+                @click="selectSpiciness(level.value)"
+              >
+                {{ level.text }}
+              </span>
+            </div>
+          </div>
           <split v-show="food.info"></split>
           <div class="info" v-show="food.info">
             <h1 class="title">商品信息</h1>
@@ -79,6 +93,7 @@
   import Split from 'components/split/split'
   import ratingMixin from 'common/mixins/rating'
   import popupMixin from 'common/mixins/popup'
+  import { SPICINESS_LEVELS, SPICINESS_LEVELS_ARRAY, DEFAULT_SPICINESS } from 'constants/spiciness'
 
   const EVENT_SHOW = 'show'
   const EVENT_ADD = 'add'
@@ -98,7 +113,8 @@
           all: '全部',
           positive: '推荐',
           negative: '吐槽'
-        }
+        },
+        selectedSpiciness: this.food.defaultSpiciness || DEFAULT_SPICINESS.value
       }
     },
     computed: {
@@ -117,12 +133,15 @@
       afterLeave() {
         this.$emit(EVENT_LEAVE)
       },
+      selectSpiciness(level) {
+        this.selectedSpiciness = level
+      },
       addFirst(event) {
         this.$set(this.food, 'count', 1)
-        this.$emit(EVENT_ADD, event.target)
+        this.$emit(EVENT_ADD, event.target, this.selectedSpiciness, this.food)
       },
       addFood(target) {
-        this.$emit(EVENT_ADD, target)
+        this.$emit(EVENT_ADD, target, this.selectedSpiciness, this.food)
       },
       format(time) {
         return moment(time).format('YYYY-MM-DD hh:mm')
@@ -198,6 +217,26 @@
           margin-right: 8px
           font-size: 14px
           color: $color-red
+    .spiciness-selector
+      padding: 18px
+      .title
+        line-height: 14px
+        margin-bottom: 12px
+        font-size: $fontsize-medium
+        color: $color-dark-grey
+      .spiciness-levels
+        display: flex
+        .spiciness-level
+          margin-right: 16px
+          padding: 4px 12px
+          border-radius: 12px
+          font-size: $fontsize-small-s
+          color: $color-light-grey
+          background: $color-background
+          cursor: pointer
+          &.active
+            color: $color-white
+            background: $color-blue
         .old
           text-decoration: line-through
           font-size: $fontsize-small-s

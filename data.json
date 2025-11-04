@@ -94,6 +94,9 @@
           "description": "",
           "sellCount": 188,
           "rating": 96,
+          "spiciness": true,
+          "spicinessLevels": [0, 1, 2, 3],
+          "defaultSpiciness": 0,
           "ratings": [
             {
               "username": "3******c",
@@ -163,6 +166,9 @@
           "sellCount": 114,
           "rating": 91,
           "info": "",
+          "spiciness": true,
+          "spicinessLevels": [0, 1, 2, 3],
+          "defaultSpiciness": 0,
           "ratings": [
             {
               "username": "3******c",
@@ -197,6 +203,9 @@
           "sellCount": 101,
           "rating": 78,
           "info": "",
+          "spiciness": true,
+          "spicinessLevels": [0, 1, 2, 3],
+          "defaultSpiciness": 0,
           "ratings": [
             {
               "username": "3******c",
@@ -465,6 +474,9 @@
           "sellCount": 43,
           "rating": 92,
           "info": "",
+          "spiciness": true,
+          "spicinessLevels": [0, 1, 2, 3],
+          "defaultSpiciness": 0,
           "ratings": [
             {
               "username": "3******c",
@@ -492,6 +504,9 @@
           "sellCount": 29,
           "rating": 100,
           "info": "",
+          "spiciness": true,
+          "spicinessLevels": [0, 1, 2, 3],
+          "defaultSpiciness": 0,
           "ratings": [
             {
               "username": "3******c",
