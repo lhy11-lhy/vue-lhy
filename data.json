@@ -119,7 +119,10 @@
           ],
           "info": "",
           "icon": "http://fuss10.elemecdn.com/c/6b/29e3d29b0db63d36f7c500bca31d8jpeg.jpeg?imageView2/1/w/114/h/114",
-          "image": "http://fuss10.elemecdn.com/c/6b/29e3d29b0db63d36f7c500bca31d8jpeg.jpeg?imageView2/1/w/750/h/750"
+          "image": "http://fuss10.elemecdn.com/c/6b/29e3d29b0db63d36f7c500bca31d8jpeg.jpeg?imageView2/1/w/750/h/750",
+          "spiciness": true,
+          "spicinessLevels": [0, 1, 2, 3],
+          "defaultSpiciness": 1
         },
         {
           "name": "葱花饼",
@@ -187,7 +190,10 @@
             }
           ],
           "icon": "http://fuss10.elemecdn.com/d/b9/bcab0e8ad97758e65ae5a62b2664ejpeg.jpeg?imageView2/1/w/114/h/114",
-          "image": "http://fuss10.elemecdn.com/d/b9/bcab0e8ad97758e65ae5a62b2664ejpeg.jpeg?imageView2/1/w/750/h/750"
+          "image": "http://fuss10.elemecdn.com/d/b9/bcab0e8ad97758e65ae5a62b2664ejpeg.jpeg?imageView2/1/w/750/h/750",
+          "spiciness": true,
+          "spicinessLevels": [0, 1, 2, 3],
+          "defaultSpiciness": 1
         },
         {
           "name": "招牌猪肉白菜锅贴/10个",
@@ -197,6 +203,9 @@
           "sellCount": 101,
           "rating": 78,
           "info": "",
+          "spiciness": true,
+          "spicinessLevels": [0, 1, 2],
+          "defaultSpiciness": 0,
           "ratings": [
             {
               "username": "3******c",
@@ -465,6 +474,9 @@
           "sellCount": 43,
           "rating": 92,
           "info": "",
+          "spiciness": true,
+          "spicinessLevels": [0, 1],
+          "defaultSpiciness": 0,
           "ratings": [
             {
               "username": "3******c",
@@ -492,6 +504,9 @@
           "sellCount": 29,
           "rating": 100,
           "info": "",
+          "spiciness": true,
+          "spicinessLevels": [0, 1, 2, 3],
+          "defaultSpiciness": 2,
           "ratings": [
             {
               "username": "3******c",

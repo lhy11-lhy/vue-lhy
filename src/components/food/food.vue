@@ -21,6 +21,19 @@
             <div class="price">
               <span class="now">￥{{food.price}}</span><span class="old" v-show="food.oldPrice">￥{{food.oldPrice}}</span>
             </div>
+            <div class="spiciness-selector" v-if="food.spiciness">
+              <h3 class="title">选择辣度</h3>
+              <div class="spiciness-levels">
+                <button
+                  v-for="level in spicinessLevels"
+                  :key="level.value"
+                  :class="['spiciness-btn', { 'active': spiciness === level.value }]"
+                  @click="selectSpiciness(level.value)"
+                >
+                  {{level.text}}
+                </button>
+              </div>
+            </div>
             <div class="cart-control-wrapper">
               <cart-control @add="addFood" :food="food"></cart-control>
             </div>
@@ -79,6 +92,7 @@
   import Split from 'components/split/split'
   import ratingMixin from 'common/mixins/rating'
   import popupMixin from 'common/mixins/popup'
+  import SPICINESS_LEVELS from 'constants/spiciness'
 
   const EVENT_SHOW = 'show'
   const EVENT_ADD = 'add'
@@ -98,7 +112,9 @@
           all: '全部',
           positive: '推荐',
           negative: '吐槽'
-        }
+        },
+        spiciness: this.food.defaultSpiciness || null,
+        spicinessLevels: SPICINESS_LEVELS
       }
     },
     computed: {
@@ -117,12 +133,15 @@
       afterLeave() {
         this.$emit(EVENT_LEAVE)
       },
+      selectSpiciness(value) {
+        this.spiciness = value
+      },
       addFirst(event) {
         this.$set(this.food, 'count', 1)
-        this.$emit(EVENT_ADD, event.target)
+        this.$emit(EVENT_ADD, event.target, this.spiciness)
       },
       addFood(target) {
-        this.$emit(EVENT_ADD, target)
+        this.$emit(EVENT_ADD, target, this.spiciness)
       },
       format(time) {
         return moment(time).format('YYYY-MM-DD hh:mm')
@@ -225,6 +244,30 @@
         &.fade-enter, &.fade-leave-active
           opacity: 0
           z-index: -1
+      .spiciness-selector
+        margin: 18px 0
+        .title
+          line-height: 14px
+          margin-bottom: 12px
+          font-size: $fontsize-medium
+          font-weight: 700
+          color: $color-dark-grey
+        .spiciness-levels
+          display: flex
+          flex-wrap: wrap
+          gap: 8px
+        .spiciness-btn
+          padding: 6px 12px
+          border-radius: 16px
+          font-size: $fontsize-small-s
+          color: $color-grey
+          background: $color-light-grey
+          border: none
+          cursor: pointer
+          transition: all 0.3s
+          &.active
+            color: $color-white
+            background: $color-red
     .info
       padding: 18px
       .title
